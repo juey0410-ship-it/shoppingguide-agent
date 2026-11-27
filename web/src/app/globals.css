@@ -1,0 +1,203 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 43 21% 96%;
+  --foreground: 232 17% 14%;
+  --card: 40 33% 99%;
+  --card-foreground: 232 17% 14%;
+  --popover: 40 33% 99%;
+  --popover-foreground: 232 17% 14%;
+  --primary: 244 51% 49%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 230 12% 94%;
+  --secondary-foreground: 232 17% 18%;
+  --muted: 34 13% 93%;
+  --muted-foreground: 228 8% 43%;
+  --accent: 244 63% 95%;
+  --accent-foreground: 244 45% 43%;
+  --destructive: 4 64% 52%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 35 13% 86%;
+  --input: 35 13% 86%;
+  --ring: 244 51% 49%;
+  --radius: 14px;
+
+  --ink: #222331;
+  --ink-soft: #323341;
+  --paper: #f7f5ef;
+  --surface: #fcfbf7;
+  --surface-hover: #f4f1ea;
+  --surface-subtle: #f1efe9;
+  --line: #e4dfd5;
+  --line-strong: #d4cec1;
+  --muted-foreground: #6f6e76;
+  --faint: #96939a;
+  --violet: #5b4dcc;
+  --violet-strong: #4a3eb4;
+  --violet-wash: #eeecfb;
+  --violet-wash-strong: #e2defa;
+  --violet-line: #d4cefa;
+  --blue: #3174bd;
+  --blue-bg: #ebf3fc;
+  --teal: #147b74;
+  --teal-bg: #e7f6f2;
+  --success: #24715f;
+  --success-bg: #ebf7f1;
+  --success-line: #c9e9dd;
+  --warning: #98651b;
+  --warning-bg: #fff7e8;
+  --warning-line: #efd8ad;
+  --danger: #ad443e;
+  --danger-bg: #fdf0ee;
+  --danger-line: #f1ceca;
+  --focus: rgba(91, 77, 204, 0.28);
+  --sidebar: #20212d;
+  --sidebar-soft: #282936;
+  --sidebar-line: rgba(255, 255, 255, 0.1);
+  --sidebar-muted: #9495a5;
+}
+
+* {
+  border-color: var(--line);
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family:
+    "SF Pro Text", "SF Pro Display", -apple-system, BlinkMacSystemFont,
+    "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+    sans-serif;
+  font-feature-settings: "tnum" 1, "cv02" 1, "cv03" 1;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+[role="button"] {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: #d9d3ff;
+  color: var(--ink);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #c9c3b8 transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+*::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: #c9c3b8;
+  background-clip: padding-box;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--violet);
+  outline-offset: 2px;
+}
+
+.panel {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(252, 251, 247, 0.94);
+  box-shadow:
+    0 1px 2px rgba(29, 29, 45, 0.035),
+    0 12px 32px rgba(29, 29, 45, 0.035);
+}
+
+.panel-flat {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.surface-grid {
+  background-image:
+    linear-gradient(rgba(90, 84, 70, 0.032) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(90, 84, 70, 0.032) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.dot-grid {
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    rgba(255, 255, 255, 0.095) 1px,
+    transparent 0
+  );
+  background-size: 18px 18px;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.data-number {
+  font-variant-numeric: tabular-nums;
+}
+
+.subtle-rule {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--line) 10%,
+    var(--line) 90%,
+    transparent
+  );
+  height: 1px;
+}
+
+.reveal {
+  animation: fade-up 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

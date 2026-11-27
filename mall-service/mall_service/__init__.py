@@ -1,0 +1,1 @@
+"""Mock mall service."""

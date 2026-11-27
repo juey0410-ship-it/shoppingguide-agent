@@ -106,6 +106,8 @@ celerybeat.pid
 
 # Environments
 .env
+.env.*
+!.env.example
 .venv
 env/
 venv/
@@ -128,6 +130,9 @@ venv.bak/
 .dmypy.json
 dmypy.json
 
+# Ruff
+.ruff_cache/
+
 # Pyre type checker
 .pyre/
 
@@ -136,3 +141,17 @@ dmypy.json
 
 # Cython debug symbols
 cython_debug/
+.idea
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+
+# Local tooling
+.DS_Store
+.clawhub/
+.impeccable/review/
+.impeccable/mocks/
+.impeccable/config.local.json
